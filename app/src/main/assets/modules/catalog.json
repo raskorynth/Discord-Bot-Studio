@@ -1,0 +1,243 @@
+[
+ {
+  "id": "welcome",
+  "name": "Welcome & Goodbye",
+  "description": "Greets new members and says goodbye",
+  "settings": [
+   {
+    "key": "channel",
+    "label": "Channel name or ID",
+    "default": "general"
+   },
+   {
+    "key": "join_message",
+    "label": "Join message ({user} {server} {count})",
+    "default": "Welcome {user} to {server}!"
+   },
+   {
+    "key": "leave_message",
+    "label": "Leave message ({name})",
+    "default": "{name} left {server}."
+   }
+  ]
+ },
+ {
+  "id": "moderation",
+  "name": "Moderation",
+  "description": "/kick /ban /timeout /clear /warn",
+  "settings": []
+ },
+ {
+  "id": "automod",
+  "name": "Auto Moderation",
+  "description": "Banned words, invites and spam",
+  "settings": [
+   {
+    "key": "banned_words",
+    "label": "Banned words (one per line)",
+    "default": []
+   },
+   {
+    "key": "block_invites",
+    "label": "Block invite links",
+    "default": true
+   },
+   {
+    "key": "max_per_5s",
+    "label": "Max messages per 5 seconds",
+    "default": 6
+   },
+   {
+    "key": "spam_timeout_minutes",
+    "label": "Spam timeout (minutes)",
+    "default": 5
+   }
+  ]
+ },
+ {
+  "id": "tickets",
+  "name": "Tickets",
+  "description": "/ticket_panel with private channels",
+  "settings": [
+   {
+    "key": "staff_role",
+    "label": "Staff role name",
+    "default": "Staff"
+   },
+   {
+    "key": "category",
+    "label": "Category name",
+    "default": "Tickets"
+   },
+   {
+    "key": "greeting",
+    "label": "Greeting",
+    "default": "How can we help?"
+   }
+  ]
+ },
+ {
+  "id": "economy",
+  "name": "Economy",
+  "description": "/balance /work /pay /rich",
+  "settings": [
+   {
+    "key": "currency",
+    "label": "Currency name",
+    "default": "coins"
+   },
+   {
+    "key": "work_max",
+    "label": "Max pay per work",
+    "default": 50
+   },
+   {
+    "key": "work_cooldown_minutes",
+    "label": "Work cooldown (minutes)",
+    "default": 60
+   }
+  ]
+ },
+ {
+  "id": "daily",
+  "name": "Daily Rewards",
+  "description": "/daily with streaks",
+  "settings": [
+   {
+    "key": "amount",
+    "label": "Base reward",
+    "default": 100
+   },
+   {
+    "key": "streak_bonus",
+    "label": "Bonus per streak day",
+    "default": 10
+   }
+  ]
+ },
+ {
+  "id": "leveling",
+  "name": "Leveling & XP",
+  "description": "XP for chatting, /rank",
+  "settings": [
+   {
+    "key": "cooldown_seconds",
+    "label": "XP cooldown (seconds)",
+    "default": 60
+   },
+   {
+    "key": "max_xp",
+    "label": "Max XP per message",
+    "default": 25
+   },
+   {
+    "key": "message",
+    "label": "Level-up message",
+    "default": "{user} reached level {level}!"
+   }
+  ]
+ },
+ {
+  "id": "ai_chat",
+  "name": "AI Chatbot",
+  "description": "Mention the bot or /ask (needs AI_API_KEY secret)",
+  "settings": [
+   {
+    "key": "base_url",
+    "label": "API base URL",
+    "default": "https://api.openai.com/v1"
+   },
+   {
+    "key": "model",
+    "label": "Model",
+    "default": "gpt-4o-mini"
+   },
+   {
+    "key": "system_prompt",
+    "label": "Personality",
+    "default": "Be helpful and brief."
+   }
+  ]
+ },
+ {
+  "id": "custom_commands",
+  "name": "Custom Slash Commands",
+  "description": "Your own /commands",
+  "settings": [
+   {
+    "key": "commands",
+    "label": "One per line: name=response",
+    "default": [
+     "hello=Hello there!"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "reaction_roles",
+  "name": "Reaction Roles",
+  "description": "/reaction_role",
+  "settings": []
+ },
+ {
+  "id": "audit_log",
+  "name": "Logging",
+  "description": "Deleted/edited messages, joins, bans",
+  "settings": [
+   {
+    "key": "channel",
+    "label": "Log channel name or ID",
+    "default": "logs"
+   }
+  ]
+ },
+ {
+  "id": "giveaway",
+  "name": "Giveaways",
+  "description": "/giveaway with a join button",
+  "settings": []
+ },
+ {
+  "id": "embeds",
+  "name": "Custom Embeds",
+  "description": "/embed",
+  "settings": [
+   {
+    "key": "color",
+    "label": "Default color (hex)",
+    "default": "8B5CF6"
+   },
+   {
+    "key": "footer",
+    "label": "Footer text",
+    "default": ""
+   }
+  ]
+ },
+ {
+  "id": "server_stats",
+  "name": "Server Statistics",
+  "description": "/serverstats and a member counter",
+  "settings": [
+   {
+    "key": "counter_channel_id",
+    "label": "Voice channel ID for counter (optional)",
+    "default": ""
+   }
+  ]
+ },
+ {
+  "id": "auto_responder",
+  "name": "Auto Responses",
+  "description": "Reply to trigger words",
+  "settings": [
+   {
+    "key": "rules",
+    "label": "One per line: trigger=reply",
+    "default": [
+     "hello=Hi!"
+    ]
+   }
+  ]
+ }
+]
