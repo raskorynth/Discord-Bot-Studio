@@ -1,0 +1,33 @@
+name: Build APK
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack the project if it was uploaded as a ZIP
+        run: |
+          if ls ./*.zip >/dev/null 2>&1; then for z in ./*.zip; do unzip -qo "$z" -d unpacked; done; fi
+          found=$(find . -name settings.gradle.kts | head -n 1)
+          test -n "$found" || { echo "No project found. Upload BotStudio.zip to the repository."; exit 1; }
+          echo "PROJECT=$(dirname "$found")" >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.13"
+      - name: Build
+        run: gradle -p "$PROJECT" :app:assembleDebug --no-daemon --stacktrace
+      - name: Publish APK to Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "build-$GITHUB_RUN_NUMBER" "$PROJECT/app/build/outputs/apk/debug/app-debug.apk" --title "Bot Studio build $GITHUB_RUN_NUMBER" --notes "Download app-debug.apk and open it on your phone."
