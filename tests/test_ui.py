@@ -28,8 +28,13 @@ with sync_playwright() as p:
     page.add_init_script(MOCK)
     page.goto((ROOT / "web/index.html").as_uri())
     shot = lambda n: (page.wait_for_timeout(500), page.screenshot(path=str(OUT / f"{n}.png")))
-    nav = lambda label: page.locator("#nav button", has_text=label).click()
-    page.wait_for_selector("text=Overview"); shot("1dashboard")
+    def nav(label):
+        if label in ("RPC", "Settings"):
+            page.locator("#more").click()
+            page.locator("#sheet button", has_text=label).click()
+        else:
+            page.locator("#nav button", has_text=label).click()
+    page.wait_for_selector("text=bots running"); shot("1dashboard")
     nav("Editor"); page.wait_for_selector(".cm-content")
     page.locator(".cm-content").click(); page.keyboard.press("Control+End"); page.keyboard.type("\ninteraction.resp")
     page.wait_for_selector(".cm-tooltip-autocomplete"); shot("2editor"); page.keyboard.press("Escape")
